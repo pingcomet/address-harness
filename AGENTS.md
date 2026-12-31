@@ -9,6 +9,16 @@ npm run judge
 
 `npm run judge` runs `npm test` and `npm run demo`.
 
+Public page: `https://sarthakpandit004.github.io/address-harness/`
+
+Optional local page:
+
+```bash
+npm run ui
+```
+
+Open `http://127.0.0.1:4173`.
+
 No environment variables or secrets are required for the judge path, the fixture scan, or `npm run verify`.
 
 `npm run live` repeats the testnet matrix and needs a funded Stellar CLI identity named `address-harness`. Judges can read the recorded matrix with `npm run demo`.

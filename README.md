@@ -15,6 +15,16 @@ npm run judge
 
 `npm run judge` runs `npm test` and then `npm run demo`.
 
+Public page: [https://sarthakpandit004.github.io/address-harness/](https://sarthakpandit004.github.io/address-harness/)
+
+To open the same page locally:
+
+```bash
+npm run ui
+```
+
+Then open `http://127.0.0.1:4173`. The page reads the recorded testnet matrix. It does not need a signing key.
+
 Requirements for the judge path: Node 22.12 or later, and Rust stable. No environment variables or secrets are required.
 
 `npm test` runs the contract tests and the local parser, router, and scanner tests. Expected: all pass.

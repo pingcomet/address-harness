@@ -1,0 +1,64 @@
+{
+  "rejects": [
+    {
+      "name": "wallet",
+      "why": "G-prefix destination check",
+      "findings": [
+        {
+          "file": "check.js",
+          "line": 3,
+          "rule": "g-prefix-only",
+          "message": "This destination check accepts only addresses that start with G. SAC transfer can also pay M, C, or W.",
+          "text": "return destination.startsWith(\"G\");"
+        }
+      ]
+    },
+    {
+      "name": "exchange",
+      "why": "C accepted, W never checked",
+      "findings": [
+        {
+          "file": "check.js",
+          "line": 1,
+          "rule": "incomplete-destination-parser",
+          "message": "This destination check uses isValidEd25519PublicKey and does not also accept M, C, and W.",
+          "text": "isValidEd25519PublicKey without the full G/M/C/W set"
+        },
+        {
+          "file": "check.js",
+          "line": 1,
+          "rule": "contract-without-w",
+          "message": "This destination check accepts C and never checks W. A Protocol 30 contract destination can be muxed.",
+          "text": "isValidContract without isValidMuxedContract"
+        }
+      ]
+    },
+    {
+      "name": "ramp",
+      "why": "G-only StrKey destination check",
+      "findings": [
+        {
+          "file": "check.js",
+          "line": 1,
+          "rule": "incomplete-destination-parser",
+          "message": "This destination check uses isValidEd25519PublicKey and does not also accept M, C, and W.",
+          "text": "isValidEd25519PublicKey without the full G/M/C/W set"
+        }
+      ]
+    },
+    {
+      "name": "contract",
+      "why": "MuxedAddress used as a storage key",
+      "findings": [
+        {
+          "file": "store.rs",
+          "line": 1,
+          "rule": "muxed-storage-key",
+          "message": "This contract stores a MuxedAddress as the key. Store the base address and the mux id separately.",
+          "text": "persistent().set(&addr, ...) with a MuxedAddress parameter"
+        }
+      ]
+    }
+  ],
+  "accepts": []
+}

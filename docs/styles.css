@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light;
+  --ink: #1b1f24;
+  --muted: #5c6770;
+  --line: #d7dde3;
+  --bg: #f6f4ef;
+  --card: #fff;
+  --pass: #1f6b3a;
+  --reject: #8a3b12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+header,
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+}
+
+.kicker,
+.note,
+.lede {
+  color: var(--muted);
+}
+
+a {
+  color: var(--ink);
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.ids {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.ids dt {
+  color: var(--muted);
+}
+
+.ids dd {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+}
+
+.pass {
+  color: var(--pass);
+}
+
+.reject {
+  color: var(--reject);
+}
+
+.hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+
+button,
+.examples button {
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.examples button {
+  background: white;
+  color: var(--ink);
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f3f1eb;
+  padding: 12px;
+  overflow: auto;
+}
+
+@media (max-width: 720px) {
+  .ids {
+    grid-template-columns: 1fr;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Address Harness</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="kicker">Stellar Protocol 30</p>
+      <h1>Address Harness</h1>
+      <p class="lede">
+        Checks which payment and contract paths accept G, M, C, and W addresses.
+        For wallet, exchange, ramp, and Soroban contract authors.
+      </p>
+      <p class="note">
+        Source:
+        <a href="https://github.com/sarthakpandit004/address-harness">github.com/sarthakpandit004/address-harness</a>
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Recorded testnet run</h2>
+        <dl id="ids" class="ids"></dl>
+      </section>
+
+      <section>
+        <h2>Live matrix</h2>
+        <p class="note">
+          Expected reject means the path is supposed to fail. Classic Payment
+          cannot pay C or W. A plain Address argument rejects W.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>Expected</th>
+              <th>Observed</th>
+              <th>Hash or reason</th>
+            </tr>
+          </thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>W transfer proof</h2>
+        <dl id="proof" class="ids"></dl>
+      </section>
+
+      <section>
+        <h2>Route a destination</h2>
+        <p class="note">
+          Paste a G, M, C, or W address. The router says whether to use classic
+          Payment, SAC transfer, or both.
+        </p>
+        <form id="route-form">
+          <input id="route-input" name="address" spellcheck="false" />
+          <button type="submit">Route</button>
+        </form>
+        <div class="examples" id="route-examples"></div>
+        <pre id="route-result" hidden></pre>
+      </section>
+
+      <section>
+        <h2>Fixture scan</h2>
+        <p class="note">
+          Source heuristic for destination checks. This is not a wallet or
+          exchange integration test.
+        </p>
+        <div id="scan"></div>
+      </section>
+
+      <section>
+        <h2>Out of scope</h2>
+        <p id="limit" class="note"></p>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

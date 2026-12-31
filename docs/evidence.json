@@ -1,0 +1,153 @@
+{
+  "network": "testnet",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "protocol_note": "Testnet is on Protocol 30. This harness records live address-path results.",
+  "recorded_at": "2026-12-30T21:31:11.851Z",
+  "latest_ledger_at_record": 6528521,
+  "account": "GAIHSWSXXQCQCT5NJVXUUMNAKF42PSN2XIQYT3MM5RDFYH5DLKCZYVGV",
+  "recipient": "GB3JBDAOKE6ZX6QDTVBJF7K45XUBTWIC6QXXOJKWILGLSRHZ4AJWYFYD",
+  "muxed_account": "MB3JBDAOKE6ZX6QDTVBJF7K45XUBTWIC6QXXOJKWILGLSRHZ4AJWYAAAAAAAAAAAPNY6W",
+  "native_sac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "contracts": {
+    "plain_take": "CB6AGT2YXZBJLPGB3HR74BM4GIEXRYYX5NUBFPB3KVHVAK57HYEDOFM4",
+    "plain_take_upload_tx": null,
+    "plain_take_deploy_tx": "171bc079d36bd5b16ca5b6f9f90b99426e258a94f5785b15a74bff393a276f53",
+    "plain_take_wasm_hash": "36e4af27872c9b2385f4c70cc3a252b32576986c2cbb5fd9c376916830c9d8fb",
+    "plain_take_upload_note": "Wasm was already installed on testnet, so this deploy reused the existing hash.",
+    "muxed_take": "CBVQ5TDSWIBANPWHBXPM55XHKYTHHWAPTVSOM7NVIO2ET7BDEL3O3BSG",
+    "muxed_take_upload_tx": "231763f1192d6bab60049c1fee6faeab3f8c0f4117c8700ad344edf0424646cc",
+    "muxed_take_deploy_tx": "d9f37874a6289c85eba7ff48785c16575df4eb0a1fd1af88459b6158ca0d5792",
+    "muxed_take_wasm_hash": "3a05af3c9b7299ace88b451e8959a8dbafee1b172ed4ff304c9590480be206cc",
+    "muxed_take_upload_note": null,
+    "muxed_contract_address": "WBVQ5TDSWIBANPWHBXPM55XHKYTHHWAPTVSOM7NVIO2ET7BDEL3O2AAAAAAAAAABZAOYE"
+  },
+  "w_transfer_proof": {
+    "hash": "0073076791bded41a8daf39d8632b8a3b4defb5be5ccd6fcaabf5204e397c044",
+    "ledger": 6528519,
+    "credited_contract": "CBVQ5TDSWIBANPWHBXPM55XHKYTHHWAPTVSOM7NVIO2ET7BDEL3O3BSG",
+    "to_muxed_id": "456",
+    "amount_stroops": "10000000",
+    "horizon_destination_muxed_id": "456",
+    "horizon_amount": "1.0000000",
+    "contract_balance_stroops": "20000000",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/0073076791bded41a8daf39d8632b8a3b4defb5be5ccd6fcaabf5204e397c044"
+  },
+  "muxed_address_take": {
+    "hash": "c71d4eaa1ecdb8cf5852964a8b24042ef610f770155d7807e45220d74704c104",
+    "ledger": 6528521,
+    "returned_address": "CBVQ5TDSWIBANPWHBXPM55XHKYTHHWAPTVSOM7NVIO2ET7BDEL3O3BSG",
+    "returned_id": "456"
+  },
+  "honest_limit": "This run checks SDK parsing, a destination router, a source scanner, and live testnet payment/contract paths. It does not test third-party wallet screens, exchange UIs, or production anchors.",
+  "checks": [
+    {
+      "name": "classic payment to G",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "6d44af4679be5b76dc512567ce9e26f4bbd0cfa85c6a46651aef1b31c2568352",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6d44af4679be5b76dc512567ce9e26f4bbd0cfa85c6a46651aef1b31c2568352",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "classic payment to M",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "bb051545f3adbd4446844136fec581977e61600be8bc2ae932ed31121cd6e3f2",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bb051545f3adbd4446844136fec581977e61600be8bc2ae932ed31121cd6e3f2",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "classic payment to C",
+      "expected": "fail",
+      "observed": "fail",
+      "match": true,
+      "hash": null,
+      "explorer": null,
+      "detail": "destination is invalid"
+    },
+    {
+      "name": "classic payment to W",
+      "expected": "fail",
+      "observed": "fail",
+      "match": true,
+      "hash": null,
+      "explorer": null,
+      "detail": "destination is invalid"
+    },
+    {
+      "name": "SAC transfer to G",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "f3fd34d90b7a7a4a655471e972746edda49eaae3eb8e4c7089e3148e2298ae17",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f3fd34d90b7a7a4a655471e972746edda49eaae3eb8e4c7089e3148e2298ae17",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "SAC transfer to C",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "52ff618bceeb34c1073f2d88be5858eeddd1e21b3d43a6a2720906b7bc4b5b4e",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/52ff618bceeb34c1073f2d88be5858eeddd1e21b3d43a6a2720906b7bc4b5b4e",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "SAC transfer to M",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "a0b6a50bab2809595f3fa9623f88ecc28eee9e06f05335af2e39a79337fd6f29",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a0b6a50bab2809595f3fa9623f88ecc28eee9e06f05335af2e39a79337fd6f29",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "SAC transfer to W",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "0073076791bded41a8daf39d8632b8a3b4defb5be5ccd6fcaabf5204e397c044",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0073076791bded41a8daf39d8632b8a3b4defb5be5ccd6fcaabf5204e397c044",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "plain Address arg with G",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "f3040bdd05cebb1c7a8922231e0f13253ede318ff7ffe86cae612ad7c1acf17b",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f3040bdd05cebb1c7a8922231e0f13253ede318ff7ffe86cae612ad7c1acf17b",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "plain Address arg with W",
+      "expected": "fail",
+      "observed": "fail",
+      "match": true,
+      "hash": null,
+      "explorer": null,
+      "detail": "HostError: Error(WasmVm, InvalidAction)"
+    },
+    {
+      "name": "MuxedAddress arg with W",
+      "expected": "pass",
+      "observed": "pass",
+      "match": true,
+      "hash": "c71d4eaa1ecdb8cf5852964a8b24042ef610f770155d7807e45220d74704c104",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c71d4eaa1ecdb8cf5852964a8b24042ef610f770155d7807e45220d74704c104",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "Soroban invoke with M source",
+      "expected": "fail",
+      "observed": "fail",
+      "match": true,
+      "hash": null,
+      "explorer": null,
+      "detail": "Soroban transactions cannot use a muxed source account; use the base account"
+    }
+  ],
+  "all_matched": true
+}

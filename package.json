@@ -7,6 +7,8 @@
   "scripts": {
     "test": "cargo test --workspace && node --test test/*.test.js",
     "demo": "node src/cli.js demo",
+    "ui": "node scripts/build-ui.js && node src/server.js",
+    "build-ui": "node scripts/build-ui.js",
     "judge": "npm test && npm run demo",
     "live": "node scripts/live.js",
     "route": "node src/cli.js route",
