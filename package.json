@@ -1,0 +1,23 @@
+{
+  "name": "address-harness",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Protocol 30 compatibility harness for G, M, C, and W addresses",
+  "scripts": {
+    "test": "cargo test --workspace && node --test test/*.test.js",
+    "demo": "node src/cli.js demo",
+    "judge": "npm test && npm run demo",
+    "live": "node scripts/live.js",
+    "route": "node src/cli.js route",
+    "scan": "node src/cli.js scan",
+    "scan-fixtures": "node src/cli.js scan-fixtures",
+    "verify": "node scripts/verify.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}
