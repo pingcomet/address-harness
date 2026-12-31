@@ -15,7 +15,7 @@ npm run judge
 
 `npm run judge` runs `npm test` and then `npm run demo`.
 
-Public page: [https://sarthakpandit004.github.io/address-harness/](https://sarthakpandit004.github.io/address-harness/)
+Public page: [https://pingcomet.github.io/address-harness/](https://pingcomet.github.io/address-harness/)
 
 To open the same page locally:
 

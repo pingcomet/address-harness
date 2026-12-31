@@ -9,7 +9,7 @@ npm run judge
 
 `npm run judge` runs `npm test` and `npm run demo`.
 
-Public page: `https://sarthakpandit004.github.io/address-harness/`
+Public page: `https://pingcomet.github.io/address-harness/`
 
 Optional local page:
 
